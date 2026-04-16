@@ -1,0 +1,379 @@
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --or:          #C9973A;
+  --or-clair:    #E8B84B;
+  --or-fonce:    #8B6520;
+  --terracotta:  #C85A2E;
+  --vert-senegal:#1B5E20;
+  --rouge-senegal:#B71C1C;
+  --noir:        #080808;
+  --noir-carte:  rgba(10, 8, 5, 0.92);
+  --texte-clair: #F0E6D3;
+  --texte-gris:  #9A8A72;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--noir);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== MOTIF DE FOND GÉOMÉTRIQUE AFRICAIN ===== */
+.motif-fond {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #0a0805;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 28px,
+      rgba(201,151,58,0.07) 28px,
+      rgba(201,151,58,0.07) 30px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 28px,
+      rgba(201,151,58,0.07) 28px,
+      rgba(201,151,58,0.07) 30px
+    ),
+    radial-gradient(
+      ellipse at 20% 50%,
+      rgba(200,90,46,0.12) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 80% 50%,
+      rgba(27,94,32,0.10) 0%,
+      transparent 60%
+    );
+}
+
+/* ===== CARTE PRINCIPALE ===== */
+.carte-principale {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 860px;
+  height: 530px;
+  background: var(--noir-carte);
+  border-radius: 20px;
+  border: 1px solid rgba(201,151,58,0.25);
+  box-shadow:
+    0 0 0 1px rgba(201,151,58,0.08),
+    0 30px 80px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(201,151,58,0.15);
+  overflow: hidden;
+}
+
+/* Effet de lumière dorée sur le bord gauche */
+.carte-principale::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, var(--or), var(--terracotta), transparent);
+  z-index: 2;
+}
+
+/* ===== BANDE DRAPEAU SÉNÉGAL ===== */
+.bande-senegal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  display: flex;
+  z-index: 10;
+}
+
+.couleur-verte {
+  flex: 1;
+  background: var(--vert-senegal);
+}
+
+.couleur-jaune {
+  flex: 1;
+  background: #FDD835;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4px;
+  color: var(--vert-senegal);
+}
+
+.couleur-rouge {
+  flex: 1;
+  background: var(--rouge-senegal);
+}
+
+/* ===== CÔTÉ FORMULAIRE ===== */
+.cote-formulaire {
+  flex: 1.2;
+  padding: 50px 55px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+/* Losanges décoratifs coin bas-droite du formulaire */
+.cote-formulaire::after {
+  content: '◆ ◆ ◆';
+  position: absolute;
+  bottom: 60px;
+  right: -8px;
+  color: rgba(201,151,58,0.12);
+  font-size: 24px;
+  letter-spacing: 4px;
+  transform: rotate(90deg);
+  pointer-events: none;
+}
+
+/* ===== EN-TÊTE ===== */
+.entete-formulaire {
+  margin-bottom: 32px;
+}
+
+.sous-titre {
+  font-size: 0.72rem;
+  color: var(--or);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-family: 'Cinzel', serif;
+  color: var(--texte-clair);
+  font-size: 2.1rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.separateur-or {
+  margin-top: 12px;
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--or), var(--terracotta));
+  border-radius: 2px;
+}
+
+/* ===== CHAMPS DE SAISIE ===== */
+.champ-saisie {
+  position: relative;
+  margin-bottom: 22px;
+  border-bottom: 1px solid rgba(201,151,58,0.3);
+  transition: border-color 0.3s;
+}
+
+.champ-saisie:focus-within {
+  border-bottom-color: var(--or);
+}
+
+.champ-saisie label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--or);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.champ-saisie input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 8px 30px 8px 0;
+  color: var(--texte-clair);
+  font-size: 0.92rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.champ-saisie input::placeholder {
+  color: rgba(155,138,114,0.5);
+  font-size: 0.85rem;
+}
+
+.champ-saisie i {
+  position: absolute;
+  right: 4px;
+  bottom: 10px;
+  color: var(--or-fonce);
+  font-size: 0.85rem;
+  transition: color 0.3s;
+}
+
+.champ-saisie:focus-within i {
+  color: var(--or);
+}
+
+/* ===== BOUTON ===== */
+.bouton-inscription {
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 4px;
+  border: none;
+  background: linear-gradient(135deg, var(--terracotta), var(--or));
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 18px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.bouton-inscription::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transition: left 0.5s;
+}
+
+.bouton-inscription:hover::before {
+  left: 100%;
+}
+
+.bouton-inscription:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(200,90,46,0.4);
+}
+
+/* ===== PIED DE FORMULAIRE ===== */
+.texte-pied {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.75rem;
+  color: var(--texte-gris);
+  font-weight: 400;
+}
+
+.texte-pied span {
+  color: var(--or);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.texte-pied span:hover {
+  color: var(--or-clair);
+}
+
+/* ===== MARQUE / BRANDING ===== */
+.marque {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: rgba(201,151,58,0.35);
+  text-transform: uppercase;
+  font-family: 'Cinzel', serif;
+}
+
+.losange {
+  color: var(--terracotta);
+  opacity: 0.5;
+}
+
+/* ===== CÔTÉ IMAGE ===== */
+.cote-image {
+  flex: 1;
+  padding: 25px 25px 25px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.conteneur-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(201,151,58,0.2);
+}
+
+.conteneur-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.1) brightness(0.85);
+  transition: transform 0.6s ease;
+}
+
+.conteneur-image:hover img {
+  transform: scale(1.04);
+}
+
+/* Dégradé sur l'image */
+.superposition-image {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 30px 18px 18px;
+  background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, transparent 100%);
+}
+
+.texte-image {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-family: 'Cinzel', serif;
+}
+
+/* ===== RESPONSIVE MOBILE ===== */
+@media (max-width: 800px) {
+  .carte-principale {
+    flex-direction: column;
+    width: 92%;
+    height: auto;
+    border-radius: 16px;
+  }
+
+  .cote-image {
+    display: none;
+  }
+
+  .cote-formulaire {
+    padding: 50px 35px 40px;
+  }
+
+  .cote-formulaire::after {
+    display: none;
+  }
+}
